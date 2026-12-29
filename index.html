@@ -1,0 +1,102 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بوكيه باسمك</title>
+<meta name="claude:search" content="A name-locked greeting where a bouquet of roses, tulips and daisies blooms flower by flower.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b1e;--gold:#f2d492;--text:#fdf6e9}
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:var(--bg);color:var(--text);font-family:Cairo,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+input,button{width:min(280px,100%);font:700 20px Cairo,sans-serif;padding:10px;border-radius:30px;text-align:center}
+input{background:#0008;border:1px solid var(--gold);color:var(--text)}
+button{background:var(--gold);border:0;color:#2b1d02;cursor:pointer}
+.f{transform:scale(0);animation:bl 1s cubic-bezier(.3,1.5,.5,1) forwards}@keyframes bl{to{transform:scale(1)}}
+h1{font-size:44px;color:var(--gold)}p{font-size:21px;line-height:1.8}[hidden]{display:none!important}
+#letter{position:relative;width:min(330px,92%);aspect-ratio:3/2;padding:0;border-radius:10px;background:linear-gradient(160deg,#fbf3e0,#e9d8b4);border:2px solid #c9a45c;box-shadow:0 20px 50px #000a,0 0 30px #f2d49255;overflow:hidden}
+#letter i{position:absolute;inset:0 0 40% 0;background:linear-gradient(#e6d0a2,#f3e5c4);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 3px #0004)}
+#letter b{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;line-height:50px;font-size:24px;color:#fbe9b8;background:radial-gradient(circle at 35% 30%,#c23a52,#6e0f24)}
+#letter span{position:absolute;left:0;right:0;bottom:9%;font-size:27px;color:#4a2c0a}
+#msg{justify-content:flex-start;gap:6px;padding:3vh 14px 0;pointer-events:none;animation:in 2s}@keyframes in{from{opacity:0}}
+#msg h1{font-size:clamp(24px,4.6vh,36px)}#poem p{font-size:clamp(13px,2.15vh,19px);line-height:1.6;margin-bottom:1.1vh;text-shadow:0 0 8px #000}.sig{color:var(--gold)}
+canvas{background:radial-gradient(circle 7px at calc(84% - 10px) calc(9% - 8px),#d9cfae 98%,#0000),radial-gradient(circle 5px at calc(84% + 12px) calc(9% + 6px),#ded5b5 98%,#0000),radial-gradient(circle 9px at calc(84% - 4px) calc(9% + 14px),#e3dabb 98%,#0000),radial-gradient(circle 34px at 84% 9%,#fffdf0 0,#f3ecd0 96%,#f3ecd055 100%,#0000),radial-gradient(circle 110px at 84% 9%,#cfd8ff33,#0000),linear-gradient(#02040d,#071230 60%,#0d1f45)}
+#snd{position:fixed;left:12px;top:12px;width:44px;height:44px;padding:0;font-size:20px;z-index:4;background:#ffffff1a;border:1px solid var(--gold)}
+#msg{display:block;overflow-y:auto;pointer-events:auto;padding:0 14px 50px}#msg h1{font-size:30px}#poem p{font-size:17px;line-height:1.9;margin-bottom:18px}
+.ny{font:800 54px Cairo,sans-serif;color:var(--gold);text-shadow:0 0 22px #f2d492aa}
+#poem{margin:14px auto;max-width:390px;padding:22px 12px 4px;border:1.5px solid var(--gold);outline:1px solid #f2d49266;outline-offset:6px;border-radius:120px 120px 16px 16px;background:linear-gradient(#ffffff14,#ffffff05);box-shadow:0 0 40px #f2d49233}
+#poem p{opacity:0;animation:up 1.2s forwards}@keyframes up{from{transform:translateY(14px)}to{opacity:1}}
+#cd{margin-top:14px;color:var(--gold);font-size:16px}
+#fly{position:absolute;left:50%;top:50%;width:min(360px,96vw);transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+.go #letter{animation:shrink 1.4s ease-in forwards}.go>p{visibility:hidden}@keyframes shrink{to{transform:scale(.25) rotate(8deg);border-radius:50%;opacity:0;background:#d6204f}}
+.go #fly{animation:show .3s .8s forwards,away 1.7s 5.4s ease-in forwards}@keyframes show{to{opacity:1}}@keyframes away{to{transform:translate(-50%,-110vh) scale(.5)}}
+#sheet{position:absolute;left:50%;top:50%;width:42%;aspect-ratio:1;transform:translate(-50%,-50%);perspective:600px}
+#sheet:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#fff8e8,#ecdcb6);clip-path:polygon(50% 0,75% 25%,100% 50%,75% 75%,50% 100%,25% 75%,0 50%,25% 25%)}
+#sheet i{position:absolute;inset:0;background:#f6e9c9}
+#sheet i:nth-child(1){clip-path:polygon(0 0,50% 0,0 50%);transform-origin:25% 25%;--ax:1,-1,0}#sheet i:nth-child(2){clip-path:polygon(50% 0,100% 0,100% 50%);transform-origin:75% 25%;--ax:1,1,0}
+#sheet i:nth-child(3){clip-path:polygon(100% 50%,100% 100%,50% 100%);transform-origin:75% 75%;--ax:1,-1,0}#sheet i:nth-child(4){clip-path:polygon(0 50%,50% 100%,0 100%);transform-origin:25% 75%;--ax:1,1,0}
+.go #sheet i{animation:fold .65s ease-in-out forwards,off .3s forwards}@keyframes off{to{opacity:0}}.go #sheet i:nth-child(1){animation-delay:1.2s,3.4s}.go #sheet i:nth-child(2){animation-delay:1.7s,3.4s}.go #sheet i:nth-child(3){animation-delay:2.2s,3.4s}.go #sheet i:nth-child(4){animation-delay:2.7s,3.4s}
+@keyframes fold{from{transform:rotate3d(var(--ax),0deg)}to{transform:rotate3d(var(--ax),180deg);background:#e4cf9f}}
+.go #sheet:before{animation:heart .8s 3.4s forwards}@keyframes heart{to{clip-path:polygon(50% 22%,72% 4%,98% 20%,92% 52%,50% 96%,8% 52%,2% 20%,28% 4%);background:#d6204f}}
+.go #sheet{animation:gone .5s 4.2s forwards}@keyframes gone{to{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+#hg{opacity:0}.go #hg{animation:show .5s 4.2s forwards}
+.w{transform-origin:130px 100px;transform:scale(0)}.go .w{animation:grow .7s 4.5s forwards,flap .42s 5.2s ease-in-out infinite alternate}@keyframes grow{to{transform:scale(1)}}@keyframes flap{from{transform:rotate(16deg)}to{transform:rotate(-24deg)}}
+#mini{position:absolute;transform:translateX(-50%);width:90px;height:60px;padding:0;background:transparent;border:0}
+#note{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#000b;z-index:5;cursor:pointer}#note>div{width:min(360px,100%);padding:34px 20px;border-radius:16px;background:#fbf3e0;color:#4a2c0a;border:2px solid var(--gold);box-shadow:0 0 40px #f2d49288;text-align:center;animation:up .8s}#note p{font-size:20px;line-height:2.1;margin-bottom:10px}
+#scroll{max-width:370px;margin:22px auto;cursor:pointer}.rod{position:relative;height:30px;border-radius:15px;background:linear-gradient(#d8b073,#8a5a2b 55%,#4d2e12);box-shadow:0 5px 10px #0008;color:#fff3d6;font-size:13px;line-height:28px}.paper{display:grid;grid-template-rows:0fr;margin:-6px 14px;transition:grid-template-rows 3.5s ease-in-out}.paper>div{overflow:hidden;min-height:0;background:radial-gradient(ellipse at center,#f4e2b4 55%,#c9a05c);color:#3d2408;box-shadow:inset 0 0 18px #7a4a1688}#scroll .paper p{font-size:16px;line-height:2;padding:10px 12px}#scroll.open .paper{grid-template-rows:1fr}
+</style></head><body><canvas id="c"></canvas><button id="snd" hidden aria-label="الموسيقى">🔊</button>
+<main id="gate"><h1>الغالي طول عمرو غالي</h1><p>اكتبي اسمك هنا 👇🏻</p><input id="n" aria-label="اسمك" placeholder="اكتبي اسمك" autocomplete="off"><button id="b">استلمي البوكيه</button><p id="e" role="alert"></p></main>
+<main id="env" hidden><button id="letter" aria-label="افتحي الجواب"><i></i><b>هـ</b><span id="to"></span></button><p>دوسي على الجواب</p><div id="fly"><svg viewBox="0 0 360 200" overflow="visible" aria-hidden="true"><g class="w" id="wl"></g><g transform="translate(360 0) scale(-1 1)"><g class="w" id="wr"></g></g><g id="hg"><path d="M180 185C60 110 85 15 145 25C165 28 176 42 180 55C184 42 195 28 215 25C275 15 300 110 180 185Z" fill="#d6204f" stroke="#f2d492" stroke-width="3"/><path d="M180 55V185M110 55L180 120L250 55" fill="none" stroke="#ffffff55" stroke-width="1.5"/><text id="hn" x="180" y="100" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="800" font-size="22"></text></g></svg><div id="sheet"><i></i><i></i><i></i><i></i></div></div></main>
+<main id="msg" hidden><button id="mini" aria-label="افتحي الظرف"></button><div class="ny">2027</div><p>كل سنة وإنتي طيبة</p><h1 id="who"></h1><div id="poem"></div><p class="sig">هشام</p><div id="scroll" onclick="this.classList.toggle('open');var s=this;setTimeout(function(){s.scrollIntoView({behavior:'smooth',block:'nearest'})},1200)"><div class="rod"></div><div class="paper"><div><p>مش عارف إيه اللي خلاني أعمل ده كله،<br>بس حبيت أعملك حاجة<br>ما حدش عملهالك قبل كده.<br>فاهماني أكيد يعني 😅</p><p>وبقولك كل سنة وإنتي طيبة يا دكتورة،<br>وعقبال ما أشوفك من أحسن الناس.<br>ويارب 2027 تكون من أحلى السنين<br>اللي تعدي عليكي، وإنتي مبسوطة وفرحانة.</p><p>ومش عارف أقول إيه تاني،<br>بس حلو كفاية علشان الدنيا هتبوظ مني 😂</p><p>ويارب السنة دي والسنين الجاية<br>تبقى أجمل وأحسن،<br>وتفرّحي الوالد كده،<br>والست الوالدة اللي طلع عينها معاكي 😂</p><p>ويلا، ساموا عليكو 😂<br>(باي 🫡❤️‍🩹)</p></div></div><div class="rod"><span>🏴‍☠️ دوسي على الورقة</span></div></div><p id="cd"></p><p style="font-size:14px;opacity:.8">دوسي في أي حتة علشان تطلع ألعاب نارية ✨</p></main>
+<div id="note" hidden role="dialog"><div><p>حسّيت إنك زعلانة مني،<br>فقلت أعملك حاجة برّه الصندوق،<br>علشان نبدأ السنة الجديدة<br>صافي يا لبن 🤍</p><p><b>هشام</b></p><small>دوسي علشان تقفلي</small></div></div>
+<script>
+const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d');let W,H;function size(){W=c.width=innerWidth;H=c.height=innerHeight}size();onresize=size;
+const P=[],R=Math.random,N=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)},X=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function add(t,col,l){const k=l*(.9+R()*.2),q=v=>Math.min(255,v*k)|0;P.push({t,s:[(R()-.5)*12,(R()-.5)*12,(R()-.5)*8],d:R()*1.4+(t[1]+2.3)*.35,c:(255<<24|q(col[2])<<16|q(col[1])<<8|q(col[0]))>>>0})}
+function flower(C,S,col,tulip){const up=N([C[0],C[1]+1.3,C[2]-.25]),a=N(X(up,[0,0,1])),b=X(up,a),n=tulip?6:24;
+for(let k=0;k<n;k++){const q=tulip?(k%2?.9:1):k/n,th=tulip?k*1.047:k*2.4;for(let i=0;i<(tulip?1100:150+q*330);i++){const u=Math.sqrt(R()),v=R()*2-1,w=th+v*(tulip?.65:.85)*(1-u**5*.6),
+r=S*(tulip?.62*Math.sin(u*2.45)*q+.03:(.1+.9*q)*Math.sin(u*1.4)+.18*q*u**7),h=S*(tulip?1.25*u-.35:(1-q*.65)*u*.85-.1-.12*v*v*u),x=Math.cos(w)*r,z=Math.sin(w)*r;
+add([0,1,2].map(j=>C[j]+a[j]*x+up[j]*h+b[j]*z),col,(.42+.55*u+(u>.9?.22:0))*(.86+.2*Math.cos(w+2.2))*(1-.12*v*v))}}}
+const red=[200,22,52],pink=[240,120,155],cream=[250,235,215],lil=[165,105,200];
+[[0,.95,-.1,.55,red],[-.7,.7,-.3,.48,pink],[.7,.72,-.25,.48,cream],[-.38,.55,-.75,.46,cream],[.42,.52,-.75,.46,red],[0,.3,-1.05,.42,pink],[-1.12,.3,-.2,.4,red],[1.12,.32,-.15,.4,pink],[-.55,.85,.45,.46,red],[.55,.88,.45,.46,pink],[0,.75,.9,.42,cream],[-.95,.45,.45,.4,lil,1],[.98,.48,.42,.4,lil,1],[-.82,.2,-.75,.36,lil,1],[.85,.22,-.72,.36,cream,1],[0,1.02,.4,.36,pink,1]].forEach(([x,y,z,S,c,t])=>flower([x,y,z],S,c,t));
+for(let k=0;k<26;k++){const th=k*.242,c=Math.cos(th),s=Math.sin(th);for(let i=0;i<220;i++){const u=R(),v=(R()*2-1)*Math.sin(Math.PI*u)*.22,r=.9+u*.75;add([c*r-s*v,-.15+u*.45-v*v+(k%2)*.15,s*r+c*v],k%2?[52,120,66]:[34,88,52],.65+.5*u-(Math.abs(v)<.012?-.3:0))}}
+for(let i=0;i<30000;i++){const u=R(),th=R()*6.283,f=Math.sin(th*11),r=(.3+1.25*u**.85)*(1+.06*f*u),top=.22+.22*Math.sin(th*5)+.25*Math.max(0,Math.sin(th));add([Math.cos(th)*r,-1.5+u*(1.5+top*.7),Math.sin(th)*r],u>.96?[242,212,146]:[38,66,122],.75+.3*f*.6+.35*Math.max(0,-Math.sin(th+.5)))}
+for(let i=0;i<2500;i++){const u=R(),th=R()*6.283;add([Math.cos(th)*(.32-u*.02),-1.5-u*.65*1,Math.sin(th)*(.32-u*.02)],[38,66,122],.7+.3*Math.sin(th*9))}
+for(let i=0;i<3200;i++){const u=R(),s=i%2?1:-1,a=u*6.283;const bow=i<2000;add(bow?[s*(1-Math.cos(a))*.26+R()*.04,-1.5+Math.sin(a)*.17+R()*.05,-.4]:[s*u*.45+R()*.08,-1.52-u*.75,-.4],[242,205,125],.8+.35*Math.sin(a))}
+const E=[.06,1.07,-.6];for(let i=-60;i<=60;i++)for(let j=-42;j<=42;j++){const u=i/60,v=j/42,w=u*.5,h=v*.34,edge=Math.abs(u)>.94||Math.abs(v)>.91,flap=Math.abs(v-(Math.abs(u)*1.1-.1))<.05,seal=Math.hypot(w,h+.04)<.09;
+add([E[0]+w*.99-h*.14,E[1]+h*.99+w*.14,E[2]],seal?[180,25,55]:edge||flap?[214,170,90]:[255,244,218],seal?1:1.02)}
+const F=[...Array(240)].map(()=>[R(),R(),R()*6]);let start=0,img,buf,Z,down=false,cy=.45,zm=1;
+function draw(now){if(!img||img.width!=W||img.height!=H){img=x.createImageData(W,H);buf=new Uint32Array(img.data.buffer);Z=new Float32Array(W*H)}
+cy+=((down?(1.85*Math.min(W/4,H/6)+10)/H:.45)-cy)*.04;buf.fill(0);Z.fill(99);
+if(start){const t=(now-start)/1000,a=Math.sin(now/2600)*.32,ca=Math.cos(a),sa=Math.sin(a),sc=Math.min(W/4,H/6)*zm,px=Math.max(2,Math.ceil(sc/55));
+for(const p of P){let k=Math.min(1,Math.max(0,(t-p.d)/2.6));k=1-(1-k)**3;const s=p.s,g=p.t,x0=s[0]+(g[0]-s[0])*k,y0=s[1]+(g[1]-s[1])*k,z0=s[2]+(g[2]-s[2])*k,rx=x0*ca-z0*sa,rz=x0*sa+z0*ca,y2=y0*.89+rz*.45,z2=rz*.89-y0*.45,m=9/(9+z2),
+X2=W/2+rx*sc*m|0,Y2=H*cy-(down?$('msg').scrollTop:0)-(y2+.0)*sc*m|0;if(X2<0||Y2<0||X2>=W-px||Y2>=H-px)continue;for(let j=0;j<px;j++)for(let i=0;i<px;i++){const o=(Y2+j)*W+X2+i;if(z2<Z[o]){Z[o]=z2;buf[o]=p.c}}}}
+x.putImageData(img,0,0);if(down){const a=Math.sin(now/2600)*.32,sc=Math.min(W/4,H/6),rx=E[0]*Math.cos(a)-E[2]*Math.sin(a),rz=E[0]*Math.sin(a)+E[2]*Math.cos(a),m=9/(9+rz*.89-E[1]*.45),ex=W/2+rx*sc*m,ey=H*cy-$('msg').scrollTop-(E[1]*.89+rz*.45)*sc*m,g=x.createRadialGradient(ex,ey,0,ex,ey,sc*.95),k=.5+.5*Math.sin(now/350);
+g.addColorStop(0,`rgba(255,226,150,${.18+.22*k})`);g.addColorStop(1,'rgba(255,226,150,0)');x.fillStyle=g;x.fillRect(ex-sc,ey-sc,sc*2,sc*2);x.fillStyle='#fff';const z=4+7*k,X=ex+sc*.48,Y=ey-sc*.32;x.fillRect(X-z,Y,z*2,1.5);x.fillRect(X,Y-z,1.5,z*2);
+const b=$('mini').style;b.left=ex+'px';b.top=ey+$('msg').scrollTop-28+'px'}sky(now);extra(now);for(const f of F){x.fillStyle=`rgba(235,240,255,${.45+.4*Math.sin(now/700+f[2]*3)})`;const d=f[2]>5.5?2.4:1.3;x.fillRect(f[0]*W,f[1]*H,d,d)}
+requestAnimationFrame(draw)}requestAnimationFrame(draw);
+let fw=[],next=0;function sky(now){if(now>next){next=now+900;const a=R()*W,b=R()*H*.45,c=['255,215,120','255,130,180','130,220,255','170,255,180'][R()*4|0];for(let i=0;i<46;i++){const r=R()*6.283,v=.6+R()*2;fw.push([a,b,Math.cos(r)*v,Math.sin(r)*v,1,c])}}
+fw=fw.filter(f=>f[4]>0);for(const f of fw){f[0]+=f[2];f[1]+=f[3];f[3]+=.02;f[4]-=.014;x.fillStyle=`rgba(${f[5]},${Math.max(0,f[4])})`;x.fillRect(f[0],f[1],2.5,2.5)}}
+function burst(a,b){const c=['255,215,120','255,130,180','130,220,255'][R()*3|0];for(let i=0;i<70;i++){const r=R()*6.283,v=.5+R()*3;fw.push([a,b,Math.cos(r)*v,Math.sin(r)*v,1,c])}}
+$('msg').onclick=e=>burst(e.clientX,e.clientY);
+$('mini').onclick=()=>$('note').hidden=false;$('note').onclick=()=>$('note').hidden=true;
+let star=0;function extra(now){const k=(now%5000)/900;if(k<1){if(now-star>4000){star=now;burst.y=R()*H*.25}for(let i=0;i<30;i++){x.fillStyle=`rgba(255,240,200,${(1-i/30)*(1-k)})`;x.fillRect(W*(1.05-k)+i*5,(burst.y||60)+k*160-i*2,3,3)}}
+if(down){const sc=Math.min(W/4,H/6),oy=H*cy-$('msg').scrollTop;for(let i=0;i<28;i++){const a=i*2.4+now/4000,r=sc*(1.5+(i%5)*.18),z=Math.max(0,Math.sin(now/300+i*1.7))*6;x.fillStyle='#ffe9b0';x.fillRect(W/2+Math.cos(a)*r-z,oy+Math.sin(a)*r,z*2,1.5);x.fillRect(W/2+Math.cos(a)*r,oy+Math.sin(a)*r-z,1.5,z*2)}}
+const d=new Date(2027,0,1)-Date.now(),f=Math.floor;$('cd').textContent=d>0?`فاضل على 2027: ${f(d/864e5)} يوم و ${f(d/36e5%24)} ساعة و ${f(d/6e4%60)} دقيقة و ${f(d/1e3%60)} ثانية`:'2027 بدأت، كل سنة وإنتي طيبة 🎉'}
+const feathers=[[12,150,-22,66,'#e9e4f2'],[10,105,-18,58,'#f6f3fb'],[8,66,-14,50,'#ffffff']].map(([n,len,a0,span,col])=>[...Array(n)].map((_,i)=>{const L=len*(.6+.4*i/(n-1));return `<path d="M0 0C${-L*.3} -13 ${-L*.8} -11 ${-L} 0C${-L*.75} 9 ${-L*.3} 10 0 0ZM0 0L${-L*.85} 0" fill="${col}" stroke="#b9a7c9" stroke-width=".8" transform="translate(135 100) rotate(${a0+span*i/(n-1)})"/>`}).join('')).join('');
+$('wl').innerHTML=$('wr').innerHTML=feathers;
+function bouquet(){start=performance.now()}
+const POEM=[[['يا منّة، يا أم ضحكة تفرّح الحزين','وقلب أبيض ما شفتش زيّه من سنين'],['لو اليوم كان تقيل ومليان زحمة','كلمة منك بتخلّي كل صعب يلين'],['سنة جديدة تيجي عليكي بالخير','وربنا يراضيكي ونقول كلنا آمين'],['وبكرة أشوفك دكتورة قدّ الدنيا','بالبالطو الأبيض والعيانين مبسوطين']],
+[['يا بسملة، يا وشّ الخير والفرحة','يا ضحكة تخلّي التعبان يصحى'],['قلبك طيّب ومفيش منه اتنين','وكلامك على القلب زي الفُسحة'],['سنة جديدة تبقى عليكي حلوة','وكل يوم فيها أحلى من امبارحة'],['وبكرة يقولوا دكتورة شاطرة','تداوي بإيدها كل وجع وجرحه']]];
+let A,out;function tone(m,t,d,v,at){const f=440*2**((m-69)/12);[[1,1,0],[1.003,.6,0],[2,.18,0]].forEach(([h,a])=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d)})}
+const CH=[[50,57,61,66],[47,54,59,62],[43,55,59,62],[45,52,57,61]],MEL=[[78,81,78],[74,78,73],[71,74,79],[76,73,69],[81,78,74],[78,74,71],[79,78,74],[73,76,81]];let k=0;
+function bar(){const c=CH[k%4],t=A.currentTime+.1;c.forEach(n=>tone(n,t,5.2,.025,1.4));tone(c[0]-12,t,4.8,.07,.05);[1,2,3,2,1,2].forEach((n,i)=>tone(c[n]+12,t+i*.8,2.4,.035,.02));MEL[k%8].forEach((m,i)=>tone(m,t+[0,1.6,3.2][i],3,.085,.015));k++}
+function chime(){if(A)return;try{A=new AudioContext();out=A.createGain();const rv=A.createConvolver(),n=A.sampleRate*3.5,ir=A.createBuffer(2,n,A.sampleRate),w=A.createGain();for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3}rv.buffer=ir;w.gain.value=.3;out.connect(A.destination);out.connect(rv);rv.connect(w);w.connect(A.destination);A.resume();bar();setInterval(()=>{if(A.state=='running')bar()},4800);
+$('snd').hidden=false;$('snd').onclick=()=>{const on=A.state=='running';on?A.suspend():A.resume();$('snd').textContent=on?'🔇':'🔊'}}catch(e){}}
+function go(){const v=$('n').value.toLowerCase().replace(/[\u064B-\u0652\u0640\s]/g,'').replace(/ة/g,'ه');
+const who=/^(منه(عاطف)?|menna(atef)?|mena)$/.test(v)?'منّة عاطف':/^(بسمله(محمد)?|basmala(mohamed)?)$/.test(v)?'بسملة محمد':null;
+if(!who){$('e').textContent='البوكيه ده باسم تاني. اتأكدي من الاسم.';return}$('who').textContent=who;$('gate').hidden=true;$('to').textContent=who;$('env').hidden=false;
+const m=who.startsWith('منّة');$('poem').innerHTML=POEM[m?0:1].map((b,i)=>`<p style="animation-delay:${.8+i*1.4}s">${b[0]}<br>${b[1]}</p>`).join('');
+$('hn').textContent=who;
+$('letter').onclick=()=>{if($('env').className)return;$('env').className='go';chime();setTimeout(()=>{$('env').hidden=true;bouquet();setTimeout(()=>{down=true;$('msg').hidden=false;$('msg').style.paddingTop=4.1*Math.min(W/4,H/6)+'px'},5200)},7100)}}
+$('b').onclick=go;$('n').onkeydown=e=>{if(e.key=='Enter')go()};
+</script></body></html>
